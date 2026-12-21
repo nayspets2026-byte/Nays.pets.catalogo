@@ -36,23 +36,19 @@
             overflow-x: hidden;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             color: var(--cream);
-            background-color: var(--bg-base);
-            background-image:
-                radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
-                radial-gradient(rgba(243, 207, 101, 0.05) 1px, var(--bg-base) 1px);
-            background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
-            line-height: 1.5;
+                background-color: transparent;
+  
+                                  line-height: 1.5;
         }
 
             /* Capa de textura de escamas externa */
     .scale-bg-layer {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 0;
       pointer-events: none;
       background: url('./148799.png') center top / cover no-repeat;
-      opacity: 0.78;
+      opacity: 0.9;
       filter: brightness(1.18) contrast(1.08);
       mix-blend-mode: normal;
     }
@@ -60,7 +56,7 @@
     .bg-overlay {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
       background: radial-gradient(circle at 50% 16%, rgba(20, 15, 8, 0.08) 0%, rgba(7, 7, 9, 0.42) 72%, rgba(5, 4, 3, 0.68) 100%);
     }
