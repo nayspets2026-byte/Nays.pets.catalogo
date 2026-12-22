@@ -2579,37 +2579,50 @@
                     });
                 }
 
-                document.getElementById("openCartBtn").addEventListener("click", function () {
-                    renderCartModal();
-                    openModal("cartModal");
-                });
+                var openCartBtn = document.getElementById("openCartBtn");
+    if (openCartBtn) {
+      openCartBtn.addEventListener("click", function () {
+        renderCartModal();
+        openModal("cartModal");
+      });
+    }
 
-                document.getElementById("openAdminBtn").addEventListener("click", function () {
-                    openModal("adminLoginModal");
-                });
-    document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var u = document.getElementById("adminUserInput").value.trim();
-      var p = document.getElementById("adminPassInput").value;
-      const { data, error } = await window.sb.auth.signInWithPassword({ email: u, password: p });
-      if (error || !data.session) {
-        showToast("Credenciales incorrectas");
-        return;
-      }
-      isAdmin = true;
-      applyAdminUI();
-      closeModal("adminLoginModal");
-      document.getElementById("adminLoginForm").reset();
-      showToast("Modo Admin activado");
-    });
+    var openAdminBtn = document.getElementById("openAdminBtn");
+    if (openAdminBtn) {
+      openAdminBtn.addEventListener("click", function () {
+        openModal("adminLoginModal");
+      });
+    }
 
+    var adminLoginForm = document.getElementById("adminLoginForm");
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var u = document.getElementById("adminUserInput").value.trim();
+        var p = document.getElementById("adminPassInput").value;
+        const { data, error } = await window.sb.auth.signInWithPassword({ email: u, password: p });
+        if (error || !data.session) {
+          showToast("Credenciales incorrectas");
+          return;
+        }
+        isAdmin = true;
+        applyAdminUI();
+        closeModal("adminLoginModal");
+        document.getElementById("adminLoginForm").reset();
+        showToast("Modo Admin activado");
+      });
+    }
 
-                document.getElementById("logoutAdminBtn").addEventListener("click", async function () {
-      await window.sb.auth.signOut();
-      isAdmin = false;
-      applyAdminUI();
-      showToast("Sesión Admin cerrada");
-    });
+    var logoutAdminBtn = document.getElementById("logoutAdminBtn");
+    if (logoutAdminBtn) {
+      logoutAdminBtn.addEventListener("click", async function () {
+        await window.sb.auth.signOut();
+        isAdmin = false;
+        applyAdminUI();
+        showToast("Sesión Admin cerrada");
+      });
+    }
+
 
 
                 document.getElementById("editRegistryBtn").addEventListener("click", function () {
