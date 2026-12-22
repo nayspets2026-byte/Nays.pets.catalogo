@@ -2580,29 +2580,30 @@
                 document.getElementById("openAdminBtn").addEventListener("click", function () {
                     openModal("adminLoginModal");
                 });
+    document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var u = document.getElementById("adminUserInput").value.trim();
+      var p = document.getElementById("adminPassInput").value;
+      const { data, error } = await window.sb.auth.signInWithPassword({ email: u, password: p });
+      if (error || !data.session) {
+        showToast("Credenciales incorrectas");
+        return;
+      }
+      isAdmin = true;
+      applyAdminUI();
+      closeModal("adminLoginModal");
+      document.getElementById("adminLoginForm").reset();
+      showToast("Modo Admin activado");
+    });
 
-                document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
-                    e.preventDefault();
-                    var u = document.getElementById("adminUserInput").value.trim();
-                    var p = document.getElementById("adminPassInput").value;
-                    if (u === ADMIN_USER && p === ADMIN_PASS) {
-                        isAdmin = true;
-                        try { sessionStorage.setItem("nays_pets_admin", "1"); } catch (err) {}
-                        applyAdminUI();
-                        closeModal("adminLoginModal");
-                        document.getElementById("adminLoginForm").reset();
-                        showToast("Modo Admin activado");
-                    } else {
-                        showToast("Credenciales incorrectas");
-                    }
-                });
 
-                document.getElementById("logoutAdminBtn").addEventListener("click", function () {
-                    isAdmin = false;
-                    try { sessionStorage.removeItem("nays_pets_admin"); } catch (err) {}
-                    applyAdminUI();
-                    showToast("Sesión Admin cerrada");
-                });
+                document.getElementById("logoutAdminBtn").addEventListener("click", async function () {
+      await window.sb.auth.signOut();
+      isAdmin = false;
+      applyAdminUI();
+      showToast("Sesión Admin cerrada");
+    });
+
 
                 document.getElementById("editRegistryBtn").addEventListener("click", function () {
                     document.getElementById("regLine1Input").value = registryInfo.line1;
@@ -2638,16 +2639,23 @@
                 });
             }
 
-            document.addEventListener("DOMContentLoaded", function () {
+            document.addEventListener("DOMContentLoaded", async function () {
                 loadState();
                 renderRegistryBanner();
                 updateCartBadge();
+                const { data } = await window.sb.auth.getSession(); isAdmin = Boolean(data.session)
                 applyAdminUI();
                 renderFeaturedCarousel();
                 renderCatalog();
                 bindEvents();
             });
         })();
-    </script>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://gwgezduznihhmttqlktk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_dEVI9-kU4tBOGepXJmElqg_0C4VpGqb';
+    window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  </script>
+
 </body>
 </html>
