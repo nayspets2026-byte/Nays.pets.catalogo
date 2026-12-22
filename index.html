@@ -1099,6 +1099,13 @@
             transform: translateX(-50%) translateY(0);
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://gwgezduznihhmttqlktk.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_dEVI9-kU4tBOGepXJmElqg_0C4VpGqb';
+  window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+
 </head>
 <body>
     <div class="scale-bg-layer" aria-hidden="true"></div>
@@ -2639,23 +2646,26 @@
                 });
             }
 
-            document.addEventListener("DOMContentLoaded", async function () {
-                loadState();
-                renderRegistryBanner();
-                updateCartBadge();
-                const { data } = await window.sb.auth.getSession(); isAdmin = Boolean(data.session)
-                applyAdminUI();
-                renderFeaturedCarousel();
-                renderCatalog();
-                bindEvents();
-            });
-        })();
-      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://gwgezduznihhmttqlktk.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_dEVI9-kU4tBOGepXJmElqg_0C4VpGqb';
-    window.sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  </script>
+        document.addEventListener("DOMContentLoaded", async function () {
+      loadState();
+      renderRegistryBanner();
+      updateCartBadge();
+      try {
+        if (window.sb) {
+          const { data } = await window.sb.auth.getSession();
+          isAdmin = Boolean(data && data.session);
+        }
+      } catch (err) {
+        isAdmin = false;
+      }
+      applyAdminUI();
+      renderFeaturedCarousel();
+      renderCatalog();
+      bindEvents();
+    });
+</script>
+
+
 
 </body>
 </html>
